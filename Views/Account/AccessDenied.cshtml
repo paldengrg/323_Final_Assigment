@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "Access Denied - Student Resource Portal";
+}
+
+<section class="max-w-md mx-auto px-4 py-16 text-center space-y-6 animate-fade-in-up">
+    <!-- Red Alert Lock Icon -->
+    <div class="w-16 h-16 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto shadow-sm">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+        </svg>
+    </div>
+
+    <!-- Headers -->
+    <div class="space-y-2">
+        <h1 class="font-display font-extrabold text-3xl text-slate-900 tracking-tight">Access Denied</h1>
+        <p class="text-slate-600 text-sm">
+            You do not have the required permissions to view this resource. This area is reserved exclusively for system administrators.
+        </p>
+    </div>
+
+    <!-- Callouts -->
+    <div class="bg-amber-50 border border-amber-100 rounded-xl p-5 text-left text-xs text-amber-800 space-y-2">
+        <span class="font-bold text-amber-900 block">Trying to access Admin panels?</span>
+        <p class="leading-relaxed">
+            Please log out of your current student account and sign in using the dedicated Administrator account details provided below:
+        </p>
+        <div class="bg-white/80 p-2.5 rounded border border-amber-200/50 font-mono text-center select-all">
+            Email: admin@studentportal.com<br>
+            Password: Admin@12345
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
+        <a asp-controller="Home" asp-action="Index" class="bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-sm font-semibold px-6 py-2.5 rounded-lg transition shadow-md cursor-pointer">
+            Return to Home
+        </a>
+        <form asp-controller="Account" asp-action="Logout" method="post" class="inline">
+            <button type="submit" class="w-full sm:w-auto bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold px-6 py-2.5 rounded-lg border border-slate-200 transition cursor-pointer">
+                Logout & Sign In Again
+            </button>
+        </form>
+    </div>
+</section>

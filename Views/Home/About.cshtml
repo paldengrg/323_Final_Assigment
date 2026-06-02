@@ -1,0 +1,96 @@
+@{
+    ViewData["Title"] = "About Us - Student Resource Portal";
+}
+
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-12 animate-fade-in-up">
+    <!-- Main Intro Header -->
+    <div class="space-y-4 border-b border-slate-200 pb-6">
+        <span class="text-xs font-semibold tracking-wider text-blue-600 uppercase">ITEC323 Web & Mobile Project</span>
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-slate-900 tracking-tight">
+            About the Student Resource Portal
+        </h1>
+        <p class="text-slate-600 text-lg sm:text-xl font-normal leading-relaxed">
+            This platform represents the implementation for **ITEC323 Web and Mobile Application Development, Assessment 3 – Mobile Website Development Project**.
+        </p>
+    </div>
+
+    <!-- 2x2 Grid detailing assessment goals & solutions -->
+    <div class="grid md:grid-cols-2 gap-8">
+        <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-slate-800">Our Mission</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+                The primary purpose of this web application is to support university students, especially **international, disadvantaged, or vulnerable student cohorts**, by bridging accessibility gaps in accessing educational resources, tracking academic deadlines, and submitting direct support requests on a single, unified site.
+            </p>
+        </div>
+        <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-slate-800">Responsive Framework</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+                Built from the ground up using **Tailwind CSS**, this platform adopts a **mobile-first** development paradigm. Whether students are accessing materials on a 5.5" mobile viewport on public transport or a 27" high-resolution laboratory desktop screen, the interface smoothly scales and repositions components.
+            </p>
+        </div>
+        <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-slate-800">Robust Architecture</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+                The system relies on an **ASP.NET Core MVC (C#)** core, backed by **Entity Framework Core** and a **SQL Server LocalDB** instance. User data, saved resources, categories, wellbeing reports, and calendar tasks are stored securely under standard security protocols.
+            </p>
+        </div>
+        <div class="space-y-3">
+            <h3 class="font-display font-bold text-xl text-slate-800">Server-Side Security</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+                Using **ASP.NET Core Identity** for authentication, users are assigned to distinct roles. Administrators can perform complete CRUD actions and monitor incoming support submissions via the admin panel, while students maintain independent, secure study calendars and bookmarks.
+            </p>
+        </div>
+    </div>
+
+    <!-- Educational Vulnerability Showcase -->
+    <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-2xl space-y-4">
+        <h3 class="font-display font-bold text-lg text-blue-900 flex items-center gap-2">
+            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            Assisting Vulnerable Populations
+        </h3>
+        <p class="text-blue-800 text-sm leading-relaxed">
+            International students and students with limited home environments often lack dedicated access to stationary personal computers or high-speed broadband lines. Offering a **mobile-first, high-contrast, fully readable website** with built-in accessibility notes for learning resources allows students to review study handouts, view tutorial walkthroughs, and request emergency mental health or assignment support right from their smartphones over low-bandwidth mobile networks.
+        </p>
+    </div>
+
+    <!-- Technical Rubric Alignment Table -->
+    <div class="space-y-4">
+        <h3 class="font-display font-bold text-2xl text-slate-800">Rubric Requirement Alignment</h3>
+        <div class="responsive-table-wrapper border border-slate-200 rounded-xl bg-white shadow-sm overflow-hidden">
+            <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                    <tr class="bg-slate-900 text-white font-semibold">
+                        <th class="p-4">Rubric Mandate</th>
+                        <th class="p-4">portal Implementation</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-600">
+                    <tr>
+                        <td class="p-4 font-semibold text-slate-900">HTML & CSS</td>
+                        <td class="p-4">Semantically clean HTML5; modern styled CSS layout in site.css; rich colors and glassmorphism.</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-semibold text-slate-900">Validation</td>
+                        <td class="p-4">Strong server-side attributes ([Required], [EmailAddress], [StringLength]) with localized UI messages.</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-semibold text-slate-900">Error Handling</td>
+                        <td class="p-4">Secure try-catch database scopes, custom Developer filter integration, and friendly error routes.</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-semibold text-slate-900">Authentication</td>
+                        <td class="p-4">ASP.NET Core Identity with Admin vs Student authorization states, role bindings, and custom forms.</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-semibold text-slate-900">Data Display & Update</td>
+                        <td class="p-4">Student bookmarks grid, full categories and resources search/filtering, and interactive task status check-offs.</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-semibold text-slate-900">Enriched Features</td>
+                        <td class="p-4">Complete admin analytical graphs/metrics, emergent support ticket system, dynamic task planner, and custom auth models.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

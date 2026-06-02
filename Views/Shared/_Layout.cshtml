@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Student Resource Portal</title>
+    
+    <!-- Tailwind CSS CDN for high performance responsive layouts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                            800: '#0c4a6e',
+                            900: '#0f172a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans">
+    <header class="sticky top-0 z-50 bg-slate-900 border-b border-slate-800 shadow-md shadow-slate-950/20">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main Navigation">
+            <div class="flex items-center justify-between h-16">
+                <!-- Branding -->
+                <div class="flex items-center gap-3">
+                    <a asp-controller="Home" asp-action="Index" class="flex items-center gap-2 text-white hover:text-blue-400 font-display font-bold text-lg md:text-xl tracking-tight transition duration-200">
+                        <svg class="w-6 h-6 md:w-7 md:h-7 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                        <span class="hidden xs:inline">Student Resource Portal</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-6">
+                    <ul class="flex items-center gap-6" role="list">
+                        <li>
+                            <a asp-controller="Home" asp-action="Index" class="text-slate-300 hover:text-white text-sm font-semibold transition duration-200">Home</a>
+                        </li>
+                        <li>
+                            <a asp-controller="Home" asp-action="About" class="text-slate-300 hover:text-white text-sm font-semibold transition duration-200">About</a>
+                        </li>
+                        <li>
+                            <a asp-controller="Resources" asp-action="Index" class="text-slate-300 hover:text-white text-sm font-semibold transition duration-200">Browse Resources</a>
+                        </li>
+                        <li>
+                            <a asp-controller="Support" asp-action="Create" class="text-slate-300 hover:text-white text-sm font-semibold transition duration-200">Get Support</a>
+                        </li>
+                        
+                        @if (User.IsInRole("Student"))
+                        {
+                            <li>
+                                <a asp-controller="SavedResources" asp-action="Index" class="text-slate-300 hover:text-white text-sm font-semibold transition duration-200">Saved Resources</a>
+                            </li>
+                            <li>
+                                <a asp-controller="StudyPlanner" asp-action="Index" class="text-slate-300 hover:text-white text-sm font-semibold transition duration-200">Study Planner</a>
+                            </li>
+                        }
+                        
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li>
+                                <a asp-controller="AdminDashboard" asp-action="Index" class="text-amber-400 hover:text-amber-300 text-sm font-semibold transition duration-200 border-l border-slate-700 pl-4">Admin Dashboard</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+
+                <!-- Login Partial Desktop -->
+                <div class="hidden md:flex items-center gap-4">
+                    <partial name="_LoginPartial" />
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex md:hidden">
+                    <button type="button" id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none transition duration-200" aria-controls="mobile-menu" aria-expanded="false">
+                        <svg class="h-6 h-6 block" id="menu-icon-closed" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="h-6 h-6 hidden" id="menu-icon-opened" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Container -->
+        <div class="hidden md:hidden bg-slate-950 border-t border-slate-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a asp-controller="Home" asp-action="Index" class="block px-3 py-2 rounded-md text-base font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition">Home</a>
+                <a asp-controller="Home" asp-action="About" class="block px-3 py-2 rounded-md text-base font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition">About</a>
+                <a asp-controller="Resources" asp-action="Index" class="block px-3 py-2 rounded-md text-base font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition">Browse Resources</a>
+                <a asp-controller="Support" asp-action="Create" class="block px-3 py-2 rounded-md text-base font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition">Get Support</a>
+                
+                @if (User.IsInRole("Student"))
+                {
+                    <a asp-controller="SavedResources" asp-action="Index" class="block px-3 py-2 rounded-md text-base font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition">Saved Resources</a>
+                    <a asp-controller="StudyPlanner" asp-action="Index" class="block px-3 py-2 rounded-md text-base font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition">Study Planner</a>
+                }
+                
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="AdminDashboard" asp-action="Index" class="block px-3 py-2 rounded-md text-base font-semibold text-amber-400 hover:text-amber-300 hover:bg-slate-800 transition">Admin Dashboard</a>
+                }
+
+                <div class="border-t border-slate-800 pt-4 pb-2 px-3">
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Banners -->
+    @if (TempData["SuccessMessage"] != null || TempData["ErrorMessage"] != null)
+    {
+        <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-4 animate-fade-in-up">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-lg shadow-sm flex items-start gap-3">
+                    <div class="flex-shrink-0 text-emerald-500">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-grow">
+                        <p class="text-sm font-medium text-emerald-800">@TempData["SuccessMessage"]</p>
+                    </div>
+                    <button type="button" class="text-emerald-400 hover:text-emerald-600 transition cursor-pointer" onclick="this.parentElement.remove();">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="bg-rose-50 border-l-4 border-rose-500 p-4 rounded-r-lg shadow-sm flex items-start gap-3">
+                    <div class="flex-shrink-0 text-rose-500">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-grow">
+                        <p class="text-sm font-medium text-rose-800">@TempData["ErrorMessage"]</p>
+                    </div>
+                    <button type="button" class="text-rose-400 hover:text-rose-600 transition cursor-pointer" onclick="this.parentElement.remove();">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+        @RenderBody()
+    </main>
+
+    <!-- Footer Component -->
+    <footer class="bg-slate-900 border-t border-slate-800 text-slate-400 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+                <span class="font-display font-semibold text-white tracking-wide">Student Resource Portal</span>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-6 text-sm">
+                <a asp-controller="Home" asp-action="Index" class="hover:text-white transition">Home</a>
+                <a asp-controller="Home" asp-action="About" class="hover:text-white transition">About</a>
+                <a asp-controller="Support" asp-action="Create" class="hover:text-white transition">Support Request</a>
+                <a asp-controller="Home" asp-action="Privacy" class="hover:text-white transition">Privacy Policy</a>
+            </div>
+
+            <div class="text-xs text-slate-500">
+                &copy; @DateTime.UtcNow.Year - ITEC323 Assessment 3 Project. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Drawer Menu Toggle Javascript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const closedIcon = document.getElementById('menu-icon-closed');
+            const openedIcon = document.getElementById('menu-icon-opened');
+
+            btn.addEventListener('click', () => {
+                const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+                btn.setAttribute('aria-expanded', !isExpanded);
+                menu.classList.toggle('hidden');
+                closedIcon.classList.toggle('hidden');
+                openedIcon.classList.toggle('hidden');
+            });
+        });
+    </script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

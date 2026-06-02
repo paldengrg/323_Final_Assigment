@@ -1,0 +1,140 @@
+@model StudentResourcePortal.Models.StudentResource
+@{
+    ViewData["Title"] = $"{Model.Title} - Resource Details";
+    bool isSaved = ViewBag.IsSaved ?? false;
+}
+
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-fade-in-up">
+    <!-- Back Navigation & Admin Options -->
+    <div class="flex items-center justify-between">
+        <a asp-action="Index" class="text-slate-600 hover:text-slate-900 font-semibold text-sm flex items-center gap-1">
+            &larr; Back to Resources
+        </a>
+        
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="bg-amber-500 hover:bg-amber-400 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg transition duration-200 cursor-pointer">
+                    Edit
+                </a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg transition duration-200 cursor-pointer">
+                    Delete
+                </a>
+            </div>
+        }
+    </div>
+
+    <!-- Main Detail Card -->
+    <div class="glass-card rounded-3xl border border-slate-200 shadow-xl overflow-hidden bg-white">
+        <!-- Banner Image -->
+        <div class="h-64 sm:h-80 w-full bg-slate-200 relative">
+            <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800" : Model.ImageUrl)" alt="@Model.Title banner image" class="object-cover w-full h-full" />
+            
+            <!-- Badges -->
+            <div class="absolute bottom-6 left-6 flex flex-wrap gap-2">
+                <span class="bg-slate-900/90 text-white text-xs font-bold px-3 py-1.5 rounded-full backdrop-blur-sm">
+                    @(Model.Category?.Name ?? "General")
+                </span>
+                <span class="bg-blue-600/90 text-white text-xs font-bold px-3 py-1.5 rounded-full backdrop-blur-sm">
+                    @Model.ResourceType
+                </span>
+            </div>
+
+            <!-- Featured overlay -->
+            @if (Model.IsFeatured)
+            {
+                <div class="absolute top-6 right-6">
+                    <span class="bg-amber-400 text-amber-950 text-xs font-black px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        Featured Resource
+                    </span>
+                </div>
+            }
+        </div>
+
+        <!-- Details Info -->
+        <div class="p-6 sm:p-10 space-y-8">
+            <div class="space-y-4">
+                <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
+                    @Model.Title
+                </h1>
+                
+                <!-- Metadata -->
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500 font-medium">
+                    <div class="flex items-center gap-1">
+                        <span class="text-slate-400">Author:</span>
+                        <span class="text-slate-800 font-semibold">@Model.Author</span>
+                    </div>
+                    <div class="flex items-center gap-1 border-l border-slate-200 pl-6">
+                        <span class="text-slate-400">Uploaded:</span>
+                        <span class="text-slate-800 font-semibold">@Model.DateUploaded.ToString("dd MMMM yyyy")</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Long Description -->
+            <div class="space-y-3">
+                <h3 class="font-display font-bold text-lg text-slate-900">Resource Description</h3>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+                    @Model.Description
+                </p>
+            </div>
+
+            <!-- Accessibility Box (ITEC323 assessment focal point) -->
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-2xl space-y-3">
+                <h3 class="font-display font-bold text-base text-blue-900 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Accessibility Integration Notes
+                </h3>
+                <p class="text-blue-800 text-sm leading-relaxed">
+                    @(string.IsNullOrEmpty(Model.AccessibilityNote) ? "No custom accessibility settings listed. Verified screen reader compliant and keyboard navigable." : Model.AccessibilityNote)
+                </p>
+            </div>
+
+            <!-- Interactive Actions: Bookmarks & Downloads -->
+            <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row gap-4 items-center justify-between">
+                <!-- Save Bookmark for student -->
+                <div>
+                    @if (User.IsInRole("Student"))
+                    {
+                        if (isSaved)
+                        {
+                            <!-- Get Saved ID and build removal form -->
+                            var savedId = Model.SavedResources.FirstOrDefault(sr => sr.Resource?.Id == Model.Id)?.Id;
+                            <form asp-controller="SavedResources" asp-action="Remove" method="post" class="inline">
+                                <input type="hidden" name="id" value="@savedId" />
+                                <input type="hidden" name="redirectArea" value="Details" />
+                                <button type="submit" class="bg-rose-50 hover:bg-rose-100 text-rose-600 active:scale-95 text-sm font-bold px-6 py-3 rounded-xl border border-rose-200 transition duration-200 flex items-center gap-2 cursor-pointer">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z"></path></svg>
+                                    Remove from Saved
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-controller="SavedResources" asp-action="Save" method="post" class="inline">
+                                <input type="hidden" name="resourceId" value="@Model.Id" />
+                                <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white active:scale-95 text-sm font-bold px-6 py-3 rounded-xl transition duration-200 shadow-md shadow-blue-500/20 flex items-center gap-2 cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                                    Save Resource
+                                </button>
+                            </form>
+                        }
+                    }
+                    else if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="text-xs text-slate-500 hover:underline">
+                            * Sign in as a student to save this resource to your portal
+                        </a>
+                    }
+                </div>
+
+                <!-- Launch file/link -->
+                <a href="@Model.FileUrl" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white text-center font-bold px-8 py-3.5 rounded-xl transition duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-slate-950/20">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    Open Resource File
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

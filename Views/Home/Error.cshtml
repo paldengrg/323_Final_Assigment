@@ -1,0 +1,52 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error - Student Resource Portal";
+}
+
+<section class="max-w-xl mx-auto px-4 py-16 text-center space-y-6 animate-fade-in-up">
+    <!-- Beautiful Red Caution Icon -->
+    <div class="w-16 h-16 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto shadow-sm">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+        </svg>
+    </div>
+
+    <!-- Error Headers -->
+    <div class="space-y-2">
+        <h1 class="font-display font-extrabold text-3xl text-slate-900 tracking-tight">Something went wrong</h1>
+        <p class="text-slate-600 text-sm">
+            An unexpected error occurred while processing your request. Please try again or contact support if the issue persists.
+        </p>
+    </div>
+
+    <!-- Technical Error Info -->
+    @if (Model?.ShowRequestId == true)
+    {
+        <div class="bg-slate-100 border border-slate-200 rounded-lg p-3 inline-block">
+            <p class="text-xs font-mono text-slate-500">
+                Request ID: <span class="text-slate-800 font-bold select-all">@Model.RequestId</span>
+            </p>
+        </div>
+    }
+
+    <!-- Troubleshooting Checklist -->
+    <div class="bg-rose-50 border border-rose-100 rounded-xl p-6 text-left space-y-3">
+        <h3 class="font-display font-semibold text-rose-900 text-sm">Suggested Troubleshooting:</h3>
+        <ul class="list-disc pl-5 text-xs text-rose-800 space-y-1.5 leading-relaxed">
+            <li>Verify you have sufficient user privileges (e.g. attempting to open Admin panels as a Student).</li>
+            <li>Check that you are fully logged in and your user session hasn't expired.</li>
+            <li>If editing database entities, make sure the ID matches an active record.</li>
+            <li>Ensure files or external links you are registering are valid URLs.</li>
+        </ul>
+    </div>
+
+    <!-- Actions -->
+    <div class="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
+        <a asp-controller="Home" asp-action="Index" class="bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-sm font-semibold px-6 py-2.5 rounded-lg transition shadow-md cursor-pointer">
+            Return to Home
+        </a>
+        <a asp-controller="Support" asp-action="Create" class="bg-white hover:bg-slate-100 text-slate-700 text-sm font-semibold px-6 py-2.5 rounded-lg border border-slate-200 transition cursor-pointer">
+            Report an Issue
+        </a>
+    </div>
+</section>

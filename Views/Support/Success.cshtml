@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Request Sent - Student Resource Portal";
+}
+
+<section class="max-w-md mx-auto px-4 py-16 text-center space-y-6 animate-fade-in-up">
+    <!-- Green Success Ribbon Check Icon -->
+    <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+    </div>
+
+    <!-- Headers -->
+    <div class="space-y-2">
+        <h1 class="font-display font-extrabold text-3xl text-slate-900 tracking-tight">Request Submitted!</h1>
+        <p class="text-slate-600 text-sm sm:text-base">
+            Your support request has been registered in the database.
+        </p>
+    </div>
+
+    <!-- Explanation Box -->
+    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-6 text-left text-sm text-emerald-800 space-y-3">
+        <span class="font-bold text-emerald-900 block">Next Steps:</span>
+        <ul class="list-disc pl-5 text-xs text-emerald-800 space-y-2 leading-relaxed">
+            <li>An automated email confirmation was routed to your registered address.</li>
+            <li>A university wellbeing counselor or subject tutor will review your case file.</li>
+            <li>Tutors will connect with you using your requested communication format (Email, call, or Teams meeting) within **24 business hours**.</li>
+        </ul>
+    </div>
+
+    <!-- Back Home Actions -->
+    <div class="pt-4 flex gap-3 justify-center">
+        <a asp-controller="Home" asp-action="Index" class="bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-sm font-semibold px-6 py-2.5 rounded-lg transition shadow-md cursor-pointer">
+            Back to Home
+        </a>
+        <a asp-controller="Resources" asp-action="Index" class="bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold px-6 py-2.5 rounded-lg border border-slate-200 transition cursor-pointer">
+            Browse Materials
+        </a>
+    </div>
+</section>

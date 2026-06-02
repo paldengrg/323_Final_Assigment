@@ -1,0 +1,68 @@
+@model StudentResourcePortal.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Student Sign In - Student Resource Portal";
+}
+
+<section class="max-w-md mx-auto px-4 py-12 sm:py-20 animate-fade-in-up">
+    <!-- Header -->
+    <div class="text-center space-y-2 mb-8">
+        <h1 class="font-display font-extrabold text-3xl text-slate-900 tracking-tight">Welcome Back</h1>
+        <p class="text-slate-600 text-sm">
+            Sign in to access your personal study dashboard.
+        </p>
+    </div>
+
+    <!-- Main Card Form -->
+    <div class="glass-card p-8 rounded-2xl border border-slate-200 shadow-xl shadow-slate-200/50">
+        <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" class="space-y-5">
+            <!-- Validation Summary -->
+            <div asp-validation-summary="ModelOnly" class="text-xs font-semibold text-rose-600 bg-rose-50 border-l-4 border-rose-500 p-3 rounded-r-lg" role="alert"></div>
+
+            <!-- Email Address Field -->
+            <div class="space-y-1">
+                <label asp-for="Email" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Email Address</label>
+                <input asp-for="Email" type="email" class="w-full bg-slate-50 border border-slate-200 focus:border-blue-500 rounded-lg px-3 py-2 text-sm transition focus:outline-none" placeholder="student@university.edu" />
+                <span asp-validation-for="Email" class="text-xs text-rose-600"></span>
+            </div>
+
+            <!-- Password Field -->
+            <div class="space-y-1">
+                <label asp-for="Password" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Password</label>
+                <input asp-for="Password" type="password" class="w-full bg-slate-50 border border-slate-200 focus:border-blue-500 rounded-lg px-3 py-2 text-sm transition focus:outline-none" placeholder="••••••••" />
+                <span asp-validation-for="Password" class="text-xs text-rose-600"></span>
+            </div>
+
+            <!-- Remember Me & Actions -->
+            <div class="flex items-center justify-between text-sm">
+                <label class="flex items-center gap-2 text-slate-600 font-medium cursor-pointer select-none">
+                    <input asp-for="RememberMe" type="checkbox" class="w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-blue-500" />
+                    Remember me?
+                </label>
+            </div>
+
+            <!-- Submit -->
+            <div class="pt-2">
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-bold py-2.5 rounded-xl transition duration-200 shadow-lg shadow-blue-500/20 text-sm cursor-pointer">
+                    Sign In
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Register Link -->
+    <p class="text-center text-sm text-slate-600 mt-6">
+        Don't have an account? 
+        <a asp-controller="Account" asp-action="Register" class="text-blue-600 hover:text-blue-700 font-semibold transition">Register Now</a>
+    </p>
+
+    <!-- Admin Creds Reminder for Assessment Tutors -->
+    <div class="mt-8 bg-amber-50 border border-amber-100 rounded-xl p-4 text-xs text-amber-800 space-y-1 text-center">
+        <span class="font-bold text-amber-900 block mb-1">Assessment Testing Account:</span>
+        <p>Email: <span class="font-mono font-bold select-all">admin@studentportal.com</span></p>
+        <p>Password: <span class="font-mono font-bold select-all">Admin@12345</span></p>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
