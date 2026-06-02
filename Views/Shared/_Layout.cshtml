@@ -9,6 +9,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class', // Enables class-based dark mode
             theme: {
                 extend: {
                     colors: {
@@ -32,9 +33,18 @@
         }
     </script>
     
+    <!-- Blocking Script to prevent FOUC (Flash of Unstyled Content) -->
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+    
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-300">
     <header class="sticky top-0 z-50 bg-slate-900 border-b border-slate-800 shadow-md shadow-slate-950/20">
         <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main Navigation">
             <div class="flex items-center justify-between h-16">
@@ -83,18 +93,31 @@
                     </ul>
                 </div>
 
-                <!-- Login Partial Desktop -->
-                <div class="hidden md:flex items-center gap-4">
-                    <partial name="_LoginPartial" />
-                </div>
+                <!-- Navigation Actions (Login & Theme Switch) -->
+                <div class="flex items-center gap-3">
+                    <!-- Theme Toggle Button -->
+                    <button type="button" id="theme-toggle" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none transition duration-200 cursor-pointer" aria-label="Toggle Theme">
+                        <!-- Moon Icon (shown in light mode) -->
+                        <svg id="theme-toggle-dark-icon" class="w-5 h-5 dark:hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                        </svg>
+                        <!-- Sun Icon (shown in dark mode) -->
+                        <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden dark:block text-amber-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
 
-                <!-- Mobile Menu Button -->
-                <div class="flex md:hidden">
-                    <button type="button" id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none transition duration-200" aria-controls="mobile-menu" aria-expanded="false">
-                        <svg class="h-6 h-6 block" id="menu-icon-closed" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <!-- Login Partial Desktop -->
+                    <div class="hidden md:flex items-center gap-4">
+                        <partial name="_LoginPartial" />
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button type="button" id="mobile-menu-btn" class="inline-flex md:hidden items-center justify-center p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none transition duration-200 cursor-pointer" aria-controls="mobile-menu" aria-expanded="false">
+                        <svg class="h-6 w-6 block" id="menu-icon-closed" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
-                        <svg class="h-6 h-6 hidden" id="menu-icon-opened" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="h-6 w-6 hidden" id="menu-icon-opened" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </button>
@@ -195,21 +218,38 @@
         </div>
     </footer>
 
-    <!-- Mobile Drawer Menu Toggle Javascript -->
+    <!-- Mobile Drawer Menu Toggle & Dark Mode Javascript -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Drawer Toggle
             const btn = document.getElementById('mobile-menu-btn');
             const menu = document.getElementById('mobile-menu');
             const closedIcon = document.getElementById('menu-icon-closed');
             const openedIcon = document.getElementById('menu-icon-opened');
 
-            btn.addEventListener('click', () => {
-                const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-                btn.setAttribute('aria-expanded', !isExpanded);
-                menu.classList.toggle('hidden');
-                closedIcon.classList.toggle('hidden');
-                openedIcon.classList.toggle('hidden');
-            });
+            if (btn && menu) {
+                btn.addEventListener('click', () => {
+                    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+                    btn.setAttribute('aria-expanded', !isExpanded);
+                    menu.classList.toggle('hidden');
+                    closedIcon.classList.toggle('hidden');
+                    openedIcon.classList.toggle('hidden');
+                });
+            }
+
+            // Dark Mode Theme Toggle
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    if (document.documentElement.classList.contains('dark')) {
+                        document.documentElement.classList.remove('dark');
+                        localStorage.setItem('theme', 'light');
+                    } else {
+                        document.documentElement.classList.add('dark');
+                        localStorage.setItem('theme', 'dark');
+                    }
+                });
+            }
         });
     </script>
     

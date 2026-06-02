@@ -279,3 +279,4 @@ C:\UNI Folders\323_Final_Assigment\bin\Debug\net10.0\runtimes\win-arm64\native\e
 C:\UNI Folders\323_Final_Assigment\bin\Debug\net10.0\runtimes\win-x64\native\e_sqlite3.dll
 C:\UNI Folders\323_Final_Assigment\bin\Debug\net10.0\runtimes\win-x86\native\e_sqlite3.dll
 C:\UNI Folders\323_Final_Assigment\obj\Debug\net10.0\StudentResourcePortal.sourcelink.json
+C:\UNI Folders\323_Final_Assigment\obj\Debug\net10.0\compressed\j9bs8qr40p-{0}-nvidge3mhl-nvidge3mhl.gz
